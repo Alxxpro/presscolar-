@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Simoncito Preescolar</title>
+    <link rel="icon" href="logo.jpg" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Indicador de menú (flecha) */
+        .menu-indicator {
+            display: none;
+            font-size: 1.2rem;
+            margin-left: 8px;
+            color: #222;
+        }
+
+        /* Mostrar en móvil */
+        @media (max-width: 768px) {
+            .menu-indicator {
+                display: inline;
+            }
+
+            /* Ajustes adicionales si es necesario */
+            .nav-toggle {
+                display: flex;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav container">
+        <div class="nav-left">
+            <a href="/">
+                <img src="logo.jpg" alt="Simoncito Logo" class="site-logo">
+            </a>
+        </div>
+
+        <button class="nav-toggle" aria-controls="main-nav-list" aria-expanded="false" aria-label="Abrir menú">
+            <span class="hamburger"></span>
+            <span class="menu-indicator">▼</span>
+        </button>
+
+        <ul id="main-nav-list" class="main-nav__list">
+            <li class="main-nav__item"><a href="#horario" class="main-nav__link">Horario</a></li>
+            <li class="main-nav__item"><a href="#ubicacion" class="main-nav__link">Ubicación</a></li>
+            <li class="main-nav__item"><a href="#contactos" class="main-nav__link">Contactos</a></li>
+            <li class="main-nav__item"><a href="historia.html" class="main-nav__link">Historia</a></li>
+            <li class="main-nav__item"><a href="requisitos.html" class="main-nav__link">Requisitos de Inscripciones</a></li> <!-- Nuevo enlace -->
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <img src="img1.jpg" alt="Bienvenidos" class="hero__img fade-in-left">
+                <div class="hero__texts fade-in-right">
+                    <h1 class="hero__title">Bienvenidos a Simoncito</h1>
+                    <p class="hero__copy">Donde Aprender Es Crecer Con Alegría</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main container">
+        <section id="horario" class="section fade-in-up">
+            <h2 class="fade-in-up">Horario</h2>
+            <img src="img2.jpg" alt="Horario" class="horario__img zoom-in">
+        </section>
+
+        <section id="ubicacion" class="section fade-in-up">
+            <h2 class="fade-in-up">Ubicación</h2>
+            <p>Sector Bebedero, Cúmana, Estado Sucre.</p>
+            <p>Código Postal: 6101</p>
+            <a href="https://maps.app.goo.gl/p7StPbQQwGXFVAXH7" target="_blank" rel="noopener noreferrer">
+                <img src="mapa.jpg" alt="Mapa de ubicación" class="horario__img zoom-in map__img">
+            </a>
+        </section>
+
+        <section id="contactos" class="section contact-section">
+            <h2>Contactos</h2>
+            <p>TELÉFONO: <a href="tel:0000000000">000 000 0000</a></p>
+            <p>EMAIL: <a href="mailto:info@simoncito.com">info@simoncito.com</a></p>
+            <h3>¿Tienes alguna duda?</h3>
+            <p>Si tienes alguna duda, puedes escribir a este facebook</p>
+            <div class="social-links">
+                <a href="#"><span class="facebook-icon">f</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Somos Simoncito desde 1976 y avanzando hacia el futuro de Venezuela. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    function revealOnScroll() {
+        document.querySelectorAll('.fade-in-left, .fade-in-right, .fade-in-up, .zoom-in, .section').forEach(function(el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 60) {
+                el.classList.add('visible');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navList = document.getElementById('main-nav-list');
+    if (navToggle && navList) {
+        navToggle.addEventListener('click', function() {
+            const expanded = this.getAttribute('aria-expanded') === 'true';
+            this.setAttribute('aria-expanded', String(!expanded));
+            navList.classList.toggle('open');
+        });
+
+        navList.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>
